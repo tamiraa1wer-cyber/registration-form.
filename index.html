@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <!-- Утсан дээр зөв харагдуулах мөр (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бүртгэлийн форм</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Бүртгүүлэх</h1>
+
+    <!-- novalidate: браузерын өөрийн шалгалтыг унтрааж, JS-ээр шалгана -->
+    <form id="register-form" novalidate>
+
+      <div class="field">
+        <label for="name">Нэр</label>
+        <input type="text" id="name" autocomplete="name">
+        <p class="error" id="name-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Имэйл</label>
+        <input type="email" id="email" autocomplete="email" placeholder="name@mail.com">
+        <p class="error" id="email-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Утас</label>
+        <input type="tel" id="phone" autocomplete="tel" inputmode="numeric" placeholder="99112233">
+        <p class="error" id="phone-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Нууц үг</label>
+        <input type="password" id="password" autocomplete="new-password">
+        <p class="error" id="password-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Нууц үг давтах</label>
+        <input type="password" id="confirm" autocomplete="new-password">
+        <p class="error" id="confirm-error"></p>
+      </div>
+
+      <button type="submit">Бүртгүүлэх</button>
+    </form>
+
+    <!-- Амжилттай болсон үед л харагдана -->
+    <p class="success" id="success" role="status" hidden>Та амжилттай бүртгэгдлээ!</p>
+  </main>
+
+  <!-- Script-ийг доор нь бичвэл HTML ачаалагдсаны дараа ажиллана -->
+  <script src="script.js"></script>
+</body>
+</html>
