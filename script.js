@@ -76,3 +76,14 @@ rules.forEach((rule) => {
     successMessage.hidden = true;
   });
 });
+// Утасны талбарт зөвхөн тоо бичигдэнэ, хамгийн ихдээ 8 орон
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 8);
+});
+
+// Талбараас гарахад шалгана (имэйл буруу бол шууд мэдэгдэнэ)
+rules.forEach((rule) => {
+  rule.input.addEventListener("blur", () => {
+    if (rule.input.value !== "") validateField(rule);
+  });
+});
